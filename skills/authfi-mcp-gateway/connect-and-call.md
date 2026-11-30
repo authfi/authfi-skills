@@ -30,7 +30,7 @@ In the console, open **Integrations > MCP Gateway**, select the **Servers** tab,
 | **Whose credential** | **One shared credential** or **Each user's own** |
 | **Credential** | The token the tool server expects |
 
-Select **Register**. The gateway reads the server's tools and lists each one as `namespace.tool` on the **Tools** tab.
+Select **Register**. The gateway reads the server's tools and lists each one as `namespace.tool` on the **Tools** tab. An agent sees the same tool as `namespace__tool`, the namespace, two underscores and the tool, and may call it by either name.
 
 ## Grant a tool
 

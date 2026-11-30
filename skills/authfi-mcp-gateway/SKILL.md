@@ -28,11 +28,12 @@ Each project has a gateway for the Model Context Protocol (MCP) at `/mcp` on its
 1. **Point the agent at the gateway URL, not at the tool server.**
 2. **Send the agent's access token as a Bearer credential.** An agent token requested with no `resource` is issued for the gateway.
 3. **Nothing is callable until it is granted.** A grant is on one tool. Granting one tool on a server does not grant the others.
-4. **Tool names are `namespace.tool`.** The namespace you choose when you connect a server prefixes every tool on it.
+4. **Tool names are `namespace.tool` in the console and `namespace__tool` from an agent.** The namespace you choose when you connect a server prefixes every tool on it. `tools/list` returns the `__` form, and `tools/call` takes either.
 5. **The gateway answers three methods**: `initialize`, `tools/list` and `tools/call`, as JSON-RPC 2.0 over HTTP `POST`, MCP revision `2025-06-18`.
 6. **A denial is a tool result, not an HTTP error.** It is an ordinary tool result with `isError` set, so the model reads it and can change course.
 7. **On "Approval required", repeat the same call with `_authfi_approval_id`** once a person has approved. An approval is good for 15 minutes and for that call.
 8. **On `401`, sign the agent in again.** The token is missing, expired or revoked.
+9. **Models have their own door.** Model calls go to `https://<project>.authfi.io/llm/v1/...`, not to `/mcp`. A token is for one door: for the model door it names `https://<project>.authfi.io/llm` as its `resource`, and the tool door refuses it.
 
 ## Files in this skill
 
