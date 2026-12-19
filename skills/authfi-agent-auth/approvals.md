@@ -27,11 +27,11 @@ All paths below are on the project's issuer.
 
 | Step | Request | Sends | Returns |
 | --- | --- | --- | --- |
-| 1. Bind a token to the action | `POST /apis/regional/v1/ai/auth/transaction-token`, with the access token as Bearer | `action`, `resource`, `context` | `transaction_token`, valid 60 seconds |
+| 1. Bind a token to the action | `POST /apis/regional/v1/ai/auth/transaction-token`, with the access token | `action`, `resource`, `context` | `transaction_token`, valid 60 seconds |
 | 2. Ask for the decision | `POST /apis/regional/v1/agents/authorize` | `agent_id`, `transaction_token`, and the same `action`, `resource`, `context` | `decision`, and `approval_id` when a person is needed |
 | 3. Wait for a person | `GET /apis/regional/v1/agents/approvals/{approval_id}` | | `status` |
 
-Bodies are JSON, and results are under `data`.
+Bodies are JSON, and results are under `data`. A token bound to the agent's key is sent as `Authorization: DPoP` with a proof made with that key.
 
 ```json
 { "data": { "decision": "approval_required", "approval_id": "3f0c2b6e-…" } }

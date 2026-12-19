@@ -5,6 +5,7 @@
 # How-to
 
 * [Connect a tool server and call a tool](connect-and-call.md) - Connect a server, grant a tool, list and call tools
+* [Connect a coding tool to the gateway](connect-a-coding-tool.md) - Fixed client IDs, dynamic registration and the sign-in flow
 
 # Reference
 

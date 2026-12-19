@@ -28,9 +28,9 @@ For every `tools/call`, in order:
 
 | Level | Looks like | Means |
 | --- | --- | --- |
-| HTTP | `401` with a `WWW-Authenticate` header | No token, or one that is expired or revoked |
+| HTTP | `401` with a `WWW-Authenticate` header | No token, or one that is expired, revoked or invalid |
 | JSON-RPC | An `error` with a code | The gateway could not process the request |
-| Tool result | A `result` with `isError` set | The gateway denied the call, or it needs approval |
+| Tool result | A `result` with `isError` true | The gateway refused the call, or it needs approval. This is a normal MCP result, not an HTTP `403`. |
 
 ## The `401`
 
@@ -39,14 +39,14 @@ HTTP/1.1 401 Unauthorized
 WWW-Authenticate: Bearer resource_metadata="https://acme.authfi.io/.well-known/oauth-protected-resource"
 ```
 
-The document at that URL names the gateway and the project as its authorization server (RFC 9728). Sign the agent in again and send the new token.
+The document at that URL names the gateway and the project as its authorization server (RFC 9728). Sign the agent in again and send the new token. A token bound to the agent's key that is sent as a `Bearer` credential also gets `401` (`token_dpop_proof_required`): send `Authorization: DPoP` with a proof, as the SDK does.
 
 ## JSON-RPC errors
 
 | Code | Meaning | What to do |
 | --- | --- | --- |
 | `-32700` | The body is not valid JSON | Send valid JSON |
-| `-32601` | The method is not `initialize`, `tools/list` or `tools/call` | Use one of the three methods |
+| `-32601` | The method is not `initialize`, `ping`, `tools/list` or `tools/call` | Use one of the four methods |
 | `-32602` | The parameters are wrong | Correct `params` and send the request again |
 | `-32000` | The tool server could not be reached | Check the server's URL in the console, then retry |
 
@@ -58,19 +58,19 @@ The document at that URL names the gateway and the project as its authorization 
   "id": 7,
   "result": {
     "isError": true,
-    "content": [{ "type": "text", "text": "Denied by policy: agent:agt_7f3a9c21 is not granted payments.refund" }]
+    "content": [{ "type": "text", "text": "Refused (insufficient_scope, no_match): no grant lets this agent call payments.refund. The call needs the scope mcp:payments.refund." }]
   }
 }
 ```
 
 | Result text begins | Meaning | What to do |
 | --- | --- | --- |
-| `Denied by policy` | The gateway denied the call. The text gives the reason. | Grant the tool, or change the arguments |
-| `Approval required` | A rule sends the call to a person | After approval, repeat the call with `_authfi_approval_id` |
+| `Refused` | The gateway refused the call. The text gives the reason and its code. | Grant the tool, or change the arguments |
+| `Waiting for approval` | A rule sends the call to a person | After approval, repeat the call with `_authfi_approval_id` |
 
 ## A call that needs approval
 
-The result text carries an approval ID. A person approves or denies the request on the **Approvals** page of the console. The agent then makes the same call again and adds the approval ID to the arguments:
+The result text carries an approval ID and the time the approval lapses. A person approves or denies the request on the **Approvals** page of the console. The agent then makes the same call again and adds the approval ID to the arguments:
 
 ```json
 {

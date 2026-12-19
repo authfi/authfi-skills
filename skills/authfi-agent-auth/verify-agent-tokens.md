@@ -1,25 +1,23 @@
 ---
 type: Howto
-title: "Accept agents at your own API"
-description: "Verify an AI agent's access token in your service, read who is calling, and check the action a transaction token is bound to."
-tags: [authfi, ai-agent, jwt, eddsa, audience, verification]
+title: "Check agent tokens and the record"
+description: "Verify an AI agent's access token, read who is calling, check the action a transaction token is bound to, and verify the audit record of what an agent did."
+tags: [authfi, ai-agent, jwt, eddsa, audience, verification, audit]
 sources:
+  - id: reference-tokens
+    resource: https://authfi.io/docs/reference/tokens
+    title: "Tokens and claims"
+  - id: agents-how-it-works
+    resource: https://authfi.io/docs/agents/how-it-works
+    title: "How agent sign-in works"
   - id: agents-verify
     resource: https://authfi.io/docs/agents/verify
-    title: "Accept agents at your own API"
+    title: "Verify what an agent did"
 ---
 
-# Accept agents at your own API
+# Check agent tokens and the record
 
-Your service verifies the token itself, without calling AuthFI. Use a JWT library that supports `EdDSA`.
-
-## Give the agent a token for your API
-
-1. Register your API as an application under **Integrations > Applications**. Its client ID is how a token names your API.
-2. Grant the agent access to that application.
-3. The agent requests a token with `resource` set to the API's client ID.
-
-An agent with no grant on your API gets `invalid_target`.
+A service that receives an agent token verifies it itself, without calling AuthFI. Use a JWT library that supports `EdDSA`.
 
 ## Verify the access token
 
@@ -29,7 +27,7 @@ An agent with no grant on your API gets `invalid_target`.
 | `alg` | `EdDSA` |
 | `typ` | `at+jwt` |
 | `iss` | The project's issuer |
-| `aud` | Your API's client ID |
+| `aud` | The door or service the token is for. A token for the gateway names `https://<project>.authfi.io/gateway/mcp` or `https://<project>.authfi.io/gateway/llm`. |
 | `exp` | In the future |
 
 ```js
@@ -37,16 +35,18 @@ import { createRemoteJWKSet, jwtVerify } from "jose";
 
 const keys = createRemoteJWKSet(new URL("https://acme.authfi.io/.well-known/jwks.json"));
 
-export async function verifyAgent(token) {
+export async function verifyAgent(token, audience) {
   const { payload } = await jwtVerify(token, keys, {
     issuer: "https://acme.authfi.io",
-    audience: process.env.API_CLIENT_ID,
+    audience,
     algorithms: ["EdDSA"],
     typ: "at+jwt",
   });
   return payload;
 }
 ```
+
+An agent names a gateway door in `resource`, and naming any other target returns `invalid_target`. A token bound to the instance's key is sent as `Authorization: DPoP <token>` with a proof of that key; check the proof as RFC 9449 describes.
 
 ## Read who is calling
 
@@ -58,7 +58,7 @@ export async function verifyAgent(token) {
 | `agent_type` | `delegated` or `autonomous` |
 | `capabilities` | The names of what the agent was granted |
 
-Decide what the caller may do from `capabilities`, and record `client_id` with everything it does.
+Record `client_id` with everything the agent does.
 
 ## Check a transaction token
 
@@ -68,6 +68,17 @@ For a sensitive action, require a transaction token as well as the access token.
 
 A service that checks only the signature accepts the token until it expires, at most 15 minutes later. To reject it sooner, receive revocation events. See [revocation.md](revocation.md).
 
+## Verify what an agent did
+
+Every call an agent makes through the gateway is on the audit record, and the gateway signs a receipt for each decision. A person opens **Logs** in the console and selects **Download proof** in the banner. The verifier holds no secret and makes no network call.
+
+```bash
+go install github.com/authfi/audit-verify/cmd/authfi-audit-verify@latest
+authfi-audit-verify --bundle proof.json
+```
+
+It exits `0` when the record is intact, `1` when it fails and `2` when it could not run. Pass `--root` with AuthFI's root certificate to also prove who holds the signing key, and `--heads` with heads you saved yourself.
+
 ## Detail
 
-Python sample, the remaining claims and troubleshooting: [Accept agents at your own API](https://authfi.io/docs/agents/verify)
+[Tokens and claims](https://authfi.io/docs/reference/tokens) and [Verify what an agent did](https://authfi.io/docs/agents/verify)

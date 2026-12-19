@@ -4,10 +4,10 @@
 
 # How-to
 
-* [Register an agent and sign it in](agent-sign-in.md) - Register the key, build a client assertion, get an access token
+* [Register an agent and sign it in](agent-sign-in.md) - The person's console steps, then sign-in from the workload
 * [Ask before a sensitive action](approvals.md) - Transaction tokens, decisions, approvals and CIBA
-* [Accept agents at your own API](verify-agent-tokens.md) - Verify an agent token and read who is calling
-* [Revoke an agent and receive revocation events](revocation.md) - What revocation stops, and how a service is told
+* [Check agent tokens and the record](verify-agent-tokens.md) - Verify an agent token, read who is calling, check the audit proof
+* [Turn off or revoke an agent](revocation.md) - What each stops, and how a service is told
 
 # Reference
 

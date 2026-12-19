@@ -13,12 +13,13 @@ sources:
 
 ## Revoke
 
-An administrator revokes an agent on its page under **Identity > AI Agents**, from "More actions".
+An administrator acts on an agent's page under **Identity > Agents**, from "More actions".
 
 | Action | Use it when |
 | --- | --- |
-| **Revoke credential** | The agent must stop |
-| **Revoke as compromised** | You believe the agent's key was stolen |
+| **Turn off** | The agent must pause. It gets no new tokens and its live tokens are refused at once. **Turn on** puts it back as it was. |
+| **Revoke credential** | The agent must stop for good |
+| **Revoke as compromised** | You believe the agent's credential was stolen. Every subscribed service is told. |
 
 **Revocation cannot be undone.** A revoked agent stays revoked. If you need the agent again, register a new one.
 
