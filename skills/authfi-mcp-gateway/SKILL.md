@@ -32,7 +32,7 @@ Each project has a gateway for the Model Context Protocol (MCP) at `/gateway/mcp
 2. **A bound agent sends `Authorization: DPoP <token>` with a DPoP proof for each request**, which the SDK's `gateway.fetch` does. The gateway refuses that token as a `Bearer` credential, so a token copied into `curl` fails. A token with no key binding is sent as `Bearer`. An agent token requested with no `resource` is issued for the tool door.
 3. **Nothing is callable until it is granted.** A grant is on one tool. Granting one tool on a server does not grant the others.
 4. **Tool names are `namespace.tool` in the console and `namespace__tool` from an agent.** The namespace you choose when you connect a server prefixes every tool on it. `tools/list` returns the `__` form, and `tools/call` takes either.
-5. **The gateway answers four methods**: `initialize`, `ping`, `tools/list` and `tools/call`, as JSON-RPC 2.0 over HTTP `POST`, MCP revision `2025-06-18`.
+5. **The gateway answers these methods**: `initialize`, `ping`, `tools/list`, `tools/call`, and `resources/*` and `prompts/*` for the guided setup flows, as JSON-RPC 2.0 over HTTP `POST`, MCP revision `2025-06-18`.
 6. **A refused call is a tool result, not an HTTP error.** It is an ordinary MCP result with `isError` true, so the model reads it and can change course. A missing, expired or invalid token is HTTP `401`.
 7. **On "Waiting for approval", repeat the same call with `_authfi_approval_id`** once a person has approved. An approval is good for 15 minutes and for that call.
 8. **On `401`, sign the agent in again.** The token is missing, expired or revoked. The SDK does this when the token ends.
