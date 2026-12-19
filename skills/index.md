@@ -15,6 +15,7 @@ okf_version: "0.2"
 
 * [authfi-agent-auth](authfi-agent-auth/SKILL.md) - Give an AI agent an identity, limits and approvals, and accept agent tokens at an API
 * [authfi-mcp-gateway](authfi-mcp-gateway/SKILL.md) - Connect tool servers and call tools through the project's MCP gateway
+* [authfi-setup-with-mcp](authfi-setup-with-mcp/SKILL.md) - Set a project up from a coding assistant with the guided flows of AuthFI's own tools server
 
 # Kubernetes
 

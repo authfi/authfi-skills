@@ -34,6 +34,7 @@ cp -r authfi-skills/skills/*/ ~/.claude/skills/
 | [`authfi-machine-to-machine`](skills/authfi-machine-to-machine/SKILL.md) | A backend service needs an access token for another API. |
 | [`authfi-agent-auth`](skills/authfi-agent-auth/SKILL.md) | An AI agent needs its own identity, limits or approvals, or your API accepts agent tokens. |
 | [`authfi-mcp-gateway`](skills/authfi-mcp-gateway/SKILL.md) | An agent calls tools through your project's MCP gateway. |
+| [`authfi-setup-with-mcp`](skills/authfi-setup-with-mcp/SKILL.md) | A coding assistant is connected to the project's gateway and helps you configure the project. |
 | [`authfi-zero-code`](skills/authfi-zero-code/SKILL.md) | You are protecting a Kubernetes service without changing its code. |
 | [`authfi-tokens-and-errors`](skills/authfi-tokens-and-errors/SKILL.md) | You are validating a token, reading a claim or handling an error code. |
 
