@@ -46,7 +46,7 @@ The document at that URL names the gateway and the project as its authorization 
 | Code | Meaning | What to do |
 | --- | --- | --- |
 | `-32700` | The body is not valid JSON | Send valid JSON |
-| `-32601` | The method is not `initialize`, `ping`, `tools/list` or `tools/call` | Use one of the four methods |
+| `-32601` | The method is not one the gateway answers: `initialize`, `ping`, `tools/*`, `resources/*` or `prompts/*` | Use one of those methods |
 | `-32602` | The parameters are wrong | Correct `params` and send the request again |
 | `-32000` | The tool server could not be reached | Check the server's URL in the console, then retry |
 

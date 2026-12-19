@@ -87,7 +87,7 @@ The `ref` in the response identifies the denial in the audit record.
 
 ## MCP gateway
 
-`401` means no token, or one that is expired, revoked or invalid. JSON-RPC codes are `-32700` (not valid JSON), `-32601` (the method is not `initialize`, `ping`, `tools/list` or `tools/call`), `-32602` (wrong parameters) and `-32000` (tool server unreachable). A refused call is an ordinary tool result with `isError` true, beginning `Refused` or `Waiting for approval`; it is not an HTTP `403`.
+`401` means no token, or one that is expired, revoked or invalid. JSON-RPC codes are `-32700` (not valid JSON), `-32601` (the method is not one the gateway answers: `initialize`, `ping`, `tools/*`, `resources/*` or `prompts/*`), `-32602` (wrong parameters) and `-32000` (tool server unreachable). A refused call is an ordinary tool result with `isError` true, beginning `Refused` or `Waiting for approval`; it is not an HTTP `403`.
 
 ## Detail
 
