@@ -8,7 +8,7 @@ This project uses AuthFI for sign-in, access control and AI agent identity. Repl
 - Find signing keys by `kid` and read the algorithm from the token header and discovery. Never pin one key or one algorithm.
 - Use a published library for the standard (OpenID Connect, OAuth 2.0, JWT) before writing protocol code by hand.
 - Projects are separate. A token from one project does not verify against another project's keys.
-- Access is denied by default and given to groups. Do not design around per-person grants.
+- Give access to groups, not to individual people. An application is open to everyone who can sign in until its first group assignment, and then only to the assigned.
 - Never print, log or commit a client secret, a token or a private key.
 - Registering an AI agent, minting a secret or changing a sign-in method is the person's step, in the console. Give them the console path and wait.
 
