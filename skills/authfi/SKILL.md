@@ -27,7 +27,7 @@ AuthFI is an identity platform for people and AI agents. You work in a **project
 3. **Projects are separate.** They share no people, keys or tokens. A token from one project does not verify against the keys of another. A company usually has more than one project, for example one for production and one for testing.
 4. **Use a library for the standard.** Where AuthFI implements a published standard, the docs name it, so any library for that standard works. Reach for one before writing protocol code by hand.
 5. **Find signing keys by `kid`, and read the algorithm.** Cache the key set, fetch it again on an unknown `kid`, and never pin one key or one algorithm. Discovery lists the algorithms, and the token header names the one used.
-6. **Access is denied by default and given to groups.** Do not design around per-person grants. See [access-model.md](access-model.md).
+6. **Give access to groups, not to individual people.** An application is open to everyone who can sign in until its first group assignment, and then only to the assigned. See [access-model.md](access-model.md).
 7. **Use the docs' words.** Project, issuer, application, client ID, redirect URI, sign in, AI agent, MCP gateway.
 8. **Do not state what the docs do not.** When a detail is missing here, open the linked docs page. Every docs page is also plain Markdown: add `.md` to its URL. The list of all pages is at `https://authfi.io/docs/llms.txt`.
 
