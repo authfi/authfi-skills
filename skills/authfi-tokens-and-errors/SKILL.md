@@ -23,7 +23,7 @@ A project issues several kinds of token. Each is signed with one of the project'
 ## Rules that apply every time
 
 1. **Make all five checks**: signature by `kid`, `iss` is the project you trust, `aud` names this service, `exp` is in the future, and for a bearer token the header `typ` is `at+jwt`.
-2. **Pass the algorithm explicitly.** `RS256` for tokens issued to people and services, `EdDSA` for tokens issued to AI agents.
+2. **Pass the algorithm explicitly, and read it, do not hard-code it.** Tokens issued to people and services use the algorithm in `id_token_signing_alg_values_supported` from discovery (`ES256` for a new project, `RS256` when the application asks for it). Tokens issued to AI agents use `EdDSA`. Check the token header's `alg` against that list.
 3. **Reject a token issued for another service.** `aud` must name yours.
 4. **Never accept an ID token as a bearer credential.** It has `typ: JWT`.
 5. **Find the key by `kid`.** Never pin one key, and never assume the first key in the set.

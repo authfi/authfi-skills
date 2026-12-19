@@ -24,12 +24,12 @@ Configure an OpenID Connect library with these values. It does the rest.
 | Client ID | From the console |
 | Client secret | Web application only |
 | Redirect URI | A registered URI, exactly |
-| Scope | `openid profile email` |
+| Scope | `openid profile email`, plus `offline_access` for a refresh token |
 | PKCE method | `S256` |
 
 ## Register the application
 
-In the console, open **Integrations > Applications** and select **Register**. Choose **OIDC / OAuth 2.0**, then **Web application** (runs on a server, keeps a secret) or **Single-page app** (runs in the browser, uses PKCE). Enter a **Name** and the **Redirect URIs**, one per line. The last step shows the **Client id**, and for a web application the **Client secret**, once.
+In the console, open **Identity > Applications** and select **Register**. Choose **OIDC / OAuth 2.0**, then **Web application** (runs on a server, keeps a secret) or **Single-page app** (runs in the browser, uses PKCE). Enter a **Name** and the **Redirect URIs**, one per line. The last step shows the **Client id**, and for a web application the **Client secret**, once.
 
 ## The flow on the wire
 
@@ -57,9 +57,9 @@ A web application also sends its client secret, as HTTP Basic authentication or 
 | --- | --- | --- |
 | `id_token` | Learn who signed in | 15 minutes by default |
 | `access_token` | Call APIs on the person's behalf | 15 minutes by default |
-| `refresh_token` | Get new tokens without another sign-in | 30 days by default |
+| `refresh_token` | Get new tokens without another sign-in. Only with the `offline_access` scope. | 30 days by default |
 
-The ID token carries `sub`, `email`, `email_verified`, `name`, `groups` and `roles` whatever scopes you request. Scopes decide what `GET /oauth/userinfo` returns: `email` adds the email fields, `profile` adds `name`, `picture`, `locale`, `groups` and `roles`.
+The ID token carries `groups` and `roles` whatever scopes you request, `email` and `email_verified` with the `email` scope, and `name` with `profile`. Scopes also decide what `GET /oauth/userinfo` returns: `email` adds the email fields, `profile` adds `name`, `picture`, `locale`, `groups` and `roles`.
 
 ## Check that it works
 

@@ -15,9 +15,9 @@ sources:
 
 | Token | Issued to | Signed with | Header `typ` | Lifetime |
 | --- | --- | --- | --- | --- |
-| ID token | An application, after a person signs in | `RS256` | `JWT` | 15 minutes by default |
-| Access token | An application or a service | `RS256` | `at+jwt` | 15 minutes by default |
-| Refresh token | An application, after a person signs in | Not a JWT | | 30 days by default, used once |
+| ID token | An application, after a person signs in | `ES256` by default, or `RS256` | `JWT` | 15 minutes by default |
+| Access token | An application or a service | `ES256` by default, or `RS256` | `at+jwt` | 15 minutes by default |
+| Refresh token | An application, after a person signs in with `offline_access` | Not a JWT | | 30 days by default, used once |
 | Agent access token | An AI agent, after it signs in | `EdDSA` | `at+jwt` | 15 minutes by default |
 | Transaction token | An agent, for one action | `EdDSA` | `txn_token+jwt` | 60 seconds |
 | Client assertion | Made by the agent itself, to sign in | The agent's own key | `JWT` | At most 5 minutes, used once |
@@ -31,7 +31,8 @@ Tells an application who signed in. `aud` is the client ID it was issued to.
 | `sub` | The person's identifier in this project |
 | `auth_time` | When the person last signed in |
 | `nonce` | The `nonce` your application sent, unchanged |
-| `email`, `email_verified`, `name` | The person's email and name |
+| `email`, `email_verified` | With the `email` scope |
+| `name` | With the `profile` scope |
 | `groups` | The groups assigned to the application, or shared with it, that the person is in |
 | `roles` | The roles the person holds |
 
@@ -74,6 +75,8 @@ A service's token has no `sid`, `amr` or `acr`, because nobody signed in.
 | `urn:authfi:acr:passkey_mfa` | Signed in with a passkey and completed MFA |
 
 `amr` is the list of methods the person used, such as `pwd`, `otp`, `mfa`, `hwk`, `user` and `fed`.
+
+Read the algorithm from `id_token_signing_alg_values_supported` in discovery and from the token header. AuthFI's own first-party tokens use ML-DSA-87, with public keys at `/.well-known/jwks-pq.json`. An application never verifies them.
 
 ## Custom claims
 

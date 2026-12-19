@@ -13,7 +13,7 @@ sources:
 
 ## Set up in the console
 
-1. Open **Integrations > Applications** and choose **Register**.
+1. Open **Identity > Applications** and choose **Register**.
 2. Select **OIDC / OAuth 2.0**, then the kind **Machine-to-machine**, and enter a **Name**.
 3. The **Done** step shows the client ID and the **Client secret**, once. Copy both.
 4. On the application's page, choose **Allow an API** and allow the API you want to call. The APIs it can call are listed under **APIs it may call**.

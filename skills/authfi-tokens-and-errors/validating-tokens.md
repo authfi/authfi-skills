@@ -19,7 +19,7 @@ sources:
 
 ## The checks
 
-Most JWT libraries make these checks when you configure them with the issuer, the keys URL, the audience and the algorithm.
+Most JWT libraries make these checks when you configure them with the issuer, the keys URL, the audience and the algorithm. Take the algorithm list from `id_token_signing_alg_values_supported`, never from the token header alone.
 
 1. Verify the signature with the key whose `kid` matches the token's header.
 2. Check that `iss` is the issuer of the project you trust.
@@ -34,7 +34,7 @@ Most JWT libraries make these checks when you configure them with the issuer, th
 | Issuer | The project's issuer | The project's issuer | The project's issuer |
 | Keys | `/.well-known/jwks.json` | `/.well-known/jwks.json` | `/.well-known/jwks.json` |
 | Audience | Your client ID | The client ID it was issued to. For a service's token, your API's client ID. | Your API's client ID |
-| Algorithm | `RS256` | `RS256` | `EdDSA` |
+| Algorithm | From discovery: `ES256` or `RS256` | From discovery: `ES256` or `RS256` | `EdDSA` |
 | `typ` | `JWT` | `at+jwt` | `at+jwt` |
 
 For a transaction token, also compare `azd` with the request in front of you, and reject any difference.

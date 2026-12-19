@@ -34,7 +34,7 @@ Find the surface you called, then the code.
 | `invalid_client` | `401` | Check the client ID, the issuer and the client secret |
 | `invalid_grant` | `400` | Start a new sign-in. Exchange each code once, within 5 minutes. |
 | `unauthorized_client` | `400` | Use an `m2m` application for `client_credentials` |
-| `unsupported_grant_type` | `400` | Use `authorization_code`, `refresh_token` or `client_credentials` |
+| `unsupported_grant_type` | `400` | Use one of the grant types the token endpoint lists in discovery |
 | `invalid_scope` | `400` | Ask for a subset of the scopes first granted |
 | `invalid_target` | `400` | Name the API's client ID, and grant the caller access to that API |
 | `access_denied` | `403` | Assign the application to the person or one of their groups |
@@ -43,6 +43,7 @@ Find the surface you called, then the code.
 | `unmet_authentication_requirements` | `400` | Enrol the person in MFA or a passkey, or ask for a lower value |
 | `insufficient_user_authentication` | `401` | Send the person to sign in with the `acr_values` required |
 | `temporarily_unavailable` | `503` | Try again shortly |
+| `forbidden` | `403` | The project's plan or account does not allow this. Change the plan. |
 | `rate_limited` | `429` | Wait, then send fewer requests |
 
 A refresh token that was already used returns `invalid_grant` and revokes every token from the same sign-in.
@@ -52,9 +53,12 @@ A refresh token that was already used returns `invalid_grant` and revokes every 
 | `error` | What to do |
 | --- | --- |
 | `invalid_request` | Send the body form-encoded, with every required field |
-| `invalid_client` | Check `kid`, `aud`, the clock, and that `jti` is new |
+| `invalid_client` | The agent is unknown or revoked, or its assertion did not verify. Check `kid`, `aud`, the clock, and that `jti` is new |
+| `invalid_grant` | Check `grant_type` and what was sent with it |
+| `unauthorized_client` | Use a grant the agent may use |
 | `unsupported_grant_type` | Use `client_credentials` |
-| `invalid_target` | Ask an administrator to grant the agent access to that target |
+| `invalid_scope` | Remove the scope from the request |
+| `invalid_target` | `resource` names something other than a gateway door. Omit it, or use the gateway URL |
 | `temporarily_unavailable` | Try again shortly |
 
 While polling with the CIBA grant, each with status `400`: `authorization_pending` (wait `interval` seconds), `slow_down` (wait longer), `access_denied` (stop) and `expired_token` (stop, or ask again).
@@ -83,7 +87,7 @@ The `ref` in the response identifies the denial in the audit record.
 
 ## MCP gateway
 
-`401` means no token, or one that is expired or revoked. JSON-RPC codes are `-32700` (not valid JSON), `-32601` (unknown method), `-32602` (wrong parameters) and `-32000` (tool server unreachable). A denied call is a tool result with `isError` set, beginning `Denied by policy` or `Approval required`.
+`401` means no token, or one that is expired, revoked or invalid. JSON-RPC codes are `-32700` (not valid JSON), `-32601` (the method is not `initialize`, `ping`, `tools/list` or `tools/call`), `-32602` (wrong parameters) and `-32000` (tool server unreachable). A refused call is an ordinary tool result with `isError` true, beginning `Refused` or `Waiting for approval`; it is not an HTTP `403`.
 
 ## Detail
 

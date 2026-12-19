@@ -26,7 +26,7 @@ AuthFI signs a person in with the OpenID Connect authorization code flow and PKC
 ## What you need from the developer
 
 - The project's issuer, for example `https://acme.authfi.io`.
-- The application's client ID, from **Integrations > Applications** in the AuthFI console. A web application also has a client secret, shown once at registration.
+- The application's client ID, from **Identity > Applications** in the AuthFI console. A web application also has a client secret, shown once at registration.
 - The redirect URI registered for the application.
 
 ## Rules that apply every time
@@ -36,10 +36,10 @@ AuthFI signs a person in with the OpenID Connect authorization code flow and PKC
 3. **`redirect_uri` must match a registered URI exactly**: scheme, host, port, path and query. No wildcards. The one exception is a loopback URI registered with no port, which accepts any port.
 4. **Compare `state` on return.** If it differs from the value you stored, stop.
 5. **Exchange each code once, within 5 minutes.**
-6. **Validate the ID token** with issuer = the project's issuer, audience = your client ID, algorithm `RS256`, keys from `jwks_uri`.
+6. **Validate the ID token** with issuer = the project's issuer, audience = your client ID, the algorithm from `id_token_signing_alg_values_supported` (`ES256` for a new project, `RS256` when the application asks for it), keys from `jwks_uri`.
 7. **The ID token is not a bearer credential.** Call APIs with the access token.
 8. **Keep the client secret on a server.** A browser or native app has no secret and sends `client_id` only.
-9. **Use each refresh token once and store the new one.** Presenting a used refresh token revokes every token from that sign-in.
+9. **Ask for `offline_access` to get a refresh token. Use each one once and store the new one.** Presenting a used refresh token revokes every token from that sign-in.
 10. **Check `acr` and `auth_time` yourself** before a sensitive action. Asking for a level is not the same as getting it.
 
 ## Pitfalls

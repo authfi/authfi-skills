@@ -16,6 +16,8 @@ sources:
 
 ## Keep a person signed in
 
+A refresh token is issued only when the sign-in asked for the `offline_access` scope and it was granted.
+
 ```bash
 curl https://acme.authfi.io/oauth/token \
   -d grant_type=refresh_token \
@@ -28,7 +30,7 @@ curl https://acme.authfi.io/oauth/token \
 - **`sid`, `amr` and `auth_time` do not change on refresh.** Refreshing does not make a sign-in look newer.
 - **A reused refresh token signs the person out.** AuthFI revokes every token from the same sign-in and answers `invalid_grant`.
 
-An application with a client secret always receives a refresh token. An application without one receives it when the project allows it, which is the default.
+An application without a client secret also needs the project to allow refresh tokens for browser apps, which is the default.
 
 ## Sign a person out
 
