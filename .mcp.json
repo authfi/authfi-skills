@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "authfi": {
+      "type": "http",
+      "url": "${user_config.project_url}/gateway/mcp"
+    }
+  }
+}
