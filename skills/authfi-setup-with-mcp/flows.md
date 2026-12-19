@@ -17,18 +17,18 @@ Read a flow at `authfi-guide://flow/<id>`, or start it with the prompt `setup_<i
 | --- | --- | --- |
 | `sign-in-methods` | Which ways people sign in, and the second factor | The `write:config` permission |
 | `register-app` | An application people sign in to, with its redirect URIs | Permission to add applications (`manage:apps`) |
-| `saml-app` | An application that speaks SAML, with the project as its identity provider | Permission to add applications, and a plan that includes SAML |
-| `sso-oidc-provider` | Staff sign in through an OpenID Connect identity provider | `manage:connections` or `manage:saml` |
-| `saml-connection` | Staff sign in through a SAML identity provider | `manage:connections` or `manage:saml` |
-| `scim-token` | A SCIM token, so an identity provider or an application provisions people | A plan that includes SCIM, and the permission the console names |
-| `mcp-server` | A tool server connected to the project's gateway | Permission to manage the gateway |
+| `saml-app` | An application that speaks SAML, with the project as its identity provider | `manage:saml` |
+| `sso-oidc-provider` | People sign in through an OpenID Connect or social identity provider | `manage:connections` |
+| `saml-connection` | People sign in through a company SAML identity provider | `manage:saml` |
+| `scim-token` | A SCIM token, so an identity provider provisions people and groups | `manage:connections` |
+| `mcp-server` | A tool server connected to the project's gateway | `manage:connections` |
 | `model-provider` | A model provider behind the gateway's model door | `manage:connections` |
-| `cloud-account` | A cloud account the project gets short-lived roles in, without stored keys | The permission the console names |
-| `register-agent` | An AI agent tied to the workload it runs in, with its first permissions | Permission to manage agents |
-| `connect-cluster` | A Kubernetes cluster connected for Zero-Code | `read:kubernetes` |
-| `webhook` | An HTTPS endpoint that receives the project's events | Access to **Settings > Connections** |
-| `custom-domain` | The project served on the customer's own domain | The permission the console names |
-| `create-project` | A new project in the account | `manage:billing` on the account |
+| `cloud-account` | A cloud account the project gets short-lived roles in, without stored keys | `manage:connections` |
+| `register-agent` | An AI agent tied to the workload it runs in, with its first permissions | `manage:agents` |
+| `connect-cluster` | A Kubernetes cluster connected for Zero-Code | `manage:clusters` |
+| `webhook` | An HTTPS endpoint that receives the project's events | `manage:connections` |
+| `custom-domain` | The project served on the customer's own domain | `write:config` |
+| `create-project` | A new project in the account | Being an owner of the account |
 
 ## Detail
 

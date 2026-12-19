@@ -11,9 +11,6 @@ sources:
   - id: agents-how-it-works
     resource: https://authfi.io/docs/agents/how-it-works
     title: "How agent sign-in works"
-  - id: agents-lifecycle
-    resource: https://authfi.io/docs/agents/lifecycle
-    title: "Manage an agent through its life"
   - id: agents-limits
     resource: https://authfi.io/docs/agents/limits
     title: "Limit what an agent may do"

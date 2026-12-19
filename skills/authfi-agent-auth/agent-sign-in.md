@@ -10,9 +10,6 @@ sources:
   - id: agents-how-it-works
     resource: https://authfi.io/docs/agents/how-it-works
     title: "How agent sign-in works"
-  - id: agents-lifecycle
-    resource: https://authfi.io/docs/agents/lifecycle
-    title: "Manage an agent through its life"
   - id: reference-discovery
     resource: https://authfi.io/docs/reference/discovery
     title: "Discovery documents"
@@ -88,4 +85,4 @@ Decode the access token's payload. `iss` is your issuer, `client_id` is the agen
 
 ## Detail
 
-Complete runs in Node.js and Go: [Give an AI agent an identity](https://authfi.io/docs/quickstart/agent). The whole life of an agent: [Manage an agent through its life](https://authfi.io/docs/agents/lifecycle).
+Complete runs in Node.js and Go: [Give an AI agent an identity](https://authfi.io/docs/quickstart/agent).
