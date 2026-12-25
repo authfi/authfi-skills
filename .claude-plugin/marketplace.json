@@ -1,0 +1,15 @@
+{
+  "name": "authfi",
+  "description": "AuthFI skills and the project's tools server for Claude Code",
+  "owner": {
+    "name": "AuthFI",
+    "url": "https://authfi.io"
+  },
+  "plugins": [
+    {
+      "name": "authfi",
+      "source": "./",
+      "description": "Skills for integrating with AuthFI, and your project's tools server at /gateway/mcp"
+    }
+  ]
+}

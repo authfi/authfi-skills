@@ -25,6 +25,72 @@ git clone https://github.com/authfi/authfi-skills.git
 cp -r authfi-skills/skills/*/ ~/.claude/skills/
 ```
 
+## Use it with your assistant
+
+Replace `https://acme.authfi.io` with your project's address, which is its issuer. Your project's tools server is at `/gateway/mcp`. The first time an assistant connects, it signs in through your project and a person in the project approves it.
+
+### Claude Code
+
+The plugin holds all the skills and connects the tools server. It asks for your project's address once.
+
+```bash
+claude plugin marketplace add authfi/authfi-skills
+claude plugin install authfi@authfi
+```
+
+Without the plugin, connect the tools server alone:
+
+```bash
+claude mcp add --transport http authfi https://acme.authfi.io/gateway/mcp
+```
+
+### Cursor
+
+Save the connection as `.cursor/mcp.json` (or `~/.cursor/mcp.json`):
+
+```json
+{
+  "mcpServers": {
+    "authfi": { "url": "https://acme.authfi.io/gateway/mcp" }
+  }
+}
+```
+
+Copy [`rules/cursor/authfi.mdc`](rules/cursor/authfi.mdc) to `.cursor/rules/authfi.mdc`.
+
+### VS Code with Copilot
+
+Save the connection as `.vscode/mcp.json`:
+
+```json
+{
+  "servers": {
+    "authfi": { "type": "http", "url": "https://acme.authfi.io/gateway/mcp" }
+  }
+}
+```
+
+Copy [`rules/copilot/copilot-instructions.md`](rules/copilot/copilot-instructions.md) to `.github/copilot-instructions.md`.
+
+### Windsurf
+
+Add an MCP server in Windsurf's settings with the address `https://acme.authfi.io/gateway/mcp`. Copy [`rules/windsurf/authfi.md`](rules/windsurf/authfi.md) to `.windsurf/rules/authfi.md`.
+
+### Codex
+
+Add the server to `~/.codex/config.toml`, or to `.codex/config.toml` in a trusted project, then sign in:
+
+```toml
+[mcp_servers.authfi]
+url = "https://acme.authfi.io/gateway/mcp"
+```
+
+```bash
+codex mcp login authfi
+```
+
+Copy [`rules/codex/AGENTS.md`](rules/codex/AGENTS.md) to `AGENTS.md` in your project. Other assistants that read `AGENTS.md` can use the same file.
+
 ## Skills
 
 | Skill | Use it when |

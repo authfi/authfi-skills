@@ -1,0 +1,22 @@
+{
+  "name": "authfi",
+  "displayName": "AuthFI",
+  "version": "1.0.0",
+  "description": "Skills for integrating an app, a service or an AI agent with AuthFI, and your project's tools server at /gateway/mcp.",
+  "author": {
+    "name": "AuthFI",
+    "url": "https://authfi.io"
+  },
+  "homepage": "https://authfi.io/docs/",
+  "repository": "https://github.com/authfi/authfi-skills",
+  "license": "MIT",
+  "keywords": ["authfi", "identity", "oidc", "mcp", "agents"],
+  "userConfig": {
+    "project_url": {
+      "type": "string",
+      "title": "Project address",
+      "description": "Your AuthFI project's address, for example https://acme.authfi.io. No trailing slash.",
+      "required": true
+    }
+  }
+}
